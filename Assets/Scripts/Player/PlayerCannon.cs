@@ -2,6 +2,7 @@ using UnityEngine;
 
 // The player. It holds the current state and switches between them.
 // What the cannon can do (move, shoot, get hit) depends on the state.
+[SelectionBase]     // clicking any part in the Scene view selects the whole cannon
 public class PlayerCannon : MonoBehaviour
 {
     public float speed = 6f;

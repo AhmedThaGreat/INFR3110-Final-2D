@@ -47,8 +47,39 @@ I used a plugin for this because the scoring and difficulty rules are only maths
 
 ## Sources and AI use
 
-- **INFR 3110 lecture slides:** Singleton (36-42), Factory (43-47), Plugins and DLLs (63-86), Observer (87-102), State (103-109), Dirty Flag (128-138), Object Pooling (139-145).
-- **My Coin Collector project (INFR 3110 labs and course project):** `Singleton.cs` is reused. The object pool, events, state classes and the plugin's combo are adapted from it.
-- **Space Invaders (Taito, 1978):** the original game. The alien shapes are based on its pixel art.
-- **Unity:** URP, 2D Sprite package, `LegacyRuntime` font, and the Pipeline package (editor automation only, not used in the game).
-- **Claude (Anthropic):** wrote the C# and C++ code with my direction, built the scene with an editor script, ran tests and drafted this README.
+### Code reused from my Coin Collector project
+
+[Coin Collector](https://github.com/AhmedThaGreat/INFR-3110) is my INFR 3110 course project, built from the lectures and labs.
+
+| This project | From Coin Collector | What changed |
+| --- | --- | --- |
+| `Singleton.cs` | `Singleton.cs` | Same code |
+| `ObjectPool.cs` | `SimplePool.cs` | Makes every object at the start |
+| `GameEvents.cs` | `GameEvents.cs` | New events for this game |
+| `PlayerStates.cs`, `PlayerCannon.cs` | `PlayerStates.cs`, `PlayerStateMachine.cs` | New states: Active, Destroyed, Respawning |
+| `AlienFactory.cs` and its child classes | `PickUpFactory.cs` | Split into one factory per alien |
+| `InvadersPlugin.cpp` | `NativePlugin` combo (`RegisterCoin`) | 1 second combo, and new difficulty functions |
+
+### References
+
+The code was written from the lecture slides and Coin Collector. The websites explain the same patterns and were used to check and support the explanations above.
+
+| Topic | Lecture slides | Website |
+| --- | --- | --- |
+| Singleton | 36-42 | [Game Programming Patterns: Singleton](https://gameprogrammingpatterns.com/singleton.html) (R. Nystrom) |
+| Factory | 43-47 | [Refactoring.Guru: Factory Method](https://refactoring.guru/design-patterns/factory-method) |
+| Observer | 87-102 | [Refactoring.Guru: Observer](https://refactoring.guru/design-patterns/observer) |
+| State | 103-109 | [Refactoring.Guru: State](https://refactoring.guru/design-patterns/state) |
+| Dirty Flag | 128-138 | [Game Programming Patterns: Dirty Flag](https://gameprogrammingpatterns.com/dirty-flag.html) (R. Nystrom) |
+| Object Pooling | 139-145 | [Game Programming Patterns: Object Pool](https://gameprogrammingpatterns.com/object-pool.html) (R. Nystrom) |
+| Plugin / DLL | 63-86 | [Unity Manual: Call unmanaged functions](https://docs.unity3d.com/6000.5/Documentation/Manual/plug-ins-native-invoke-unmanaged.html) and [DllImport](https://docs.unity3d.com/6000.5/Documentation/Manual/plug-ins-native-dllimport.html) |
+| Alien types and points | - | [Shmups Wiki: Space Invaders](https://shmups.wiki/library/Space_Invaders) |
+| Aliens speeding up | - | [IEEE Spectrum: The Secrets of Space Invaders](https://spectrum.ieee.org/space-invaders/particle-1) |
+
+### Game assets
+
+No art or sound was downloaded.
+
+- **Aliens, cannon, shields, bullets and explosions:** built in this project from Unity's [Square 2D primitive](https://docs.unity3d.com/6000.5/Documentation/Manual/2DPrimitiveObjects.html). The alien shapes copy the look of the original pixel art from [Space Invaders](https://en.wikipedia.org/wiki/Space_Invaders) (Taito, 1978).
+- **Text:** Unity's built-in `LegacyRuntime` font.
+- **Packages:** Unity URP and 2D Sprite. The Unity Pipeline package was only used for editor automation, not in the game.
