@@ -1,4 +1,4 @@
-# TODO: Game title - Final Exam Practical (2D)
+# Space Invaders - Final Exam Practical (2D)
 
 - **Name:** Ahmed Mounib
 - **Student ID:** 100791126
@@ -9,38 +9,46 @@
 
 ## The game
 
-TODO: which arcade game this represents, the goal, and how you win or lose. List what you simplified.
+Move the cannon and shoot the aliens before they reach you. Clearing all 55 starts a faster wave. You have 3 lives.
 
-**Controls:** TODO
+**Controls:** A/D or arrow keys to move, Space to shoot, R to restart, Esc to quit.
 
-## Object-oriented programming
+**Scene choices:** everything is made from Unity's square sprite, so it looks like the pixel art of the original. I kept the parts that make it feel like Space Invaders: five rows of aliens, four green shields that break apart, the cannon at the bottom and the score at the top. Each alien type has its own colour so the rows are easy to tell apart.
 
-TODO: the base class, the classes that inherit from it, and the method each one overrides.
+**Simplified:** no UFO, no sound, and any alien can shoot, not just the bottom ones.
 
-## Singleton / Factory
+## Singleton and Factory
 
-- **What it is for, generally:** TODO
-- **Where it is in this project:** TODO: script names. The make-up asked for the Singleton in at least 2 places.
-- **Why it fits this game:** TODO
+**Singleton** (`GameManager`, `WaveManager`): makes sure there is only one of something and lets every script reach it. There is only one score and one current wave, so two copies could disagree.
 
-## Observer / State
+**Factory** (`AlienFactory` with `SquidFactory`, `CrabFactory`, `OctopusFactory`): each factory overrides `CreateAlien()` to make its own alien. The formation has one factory per row and just asks for "an Alien". Squid, Crab and Octopus inherit from `Alien` and are worth 30, 20 and 10 points. I can change a row by swapping its factory in the Inspector.
 
-- **What it is for, generally:** TODO
-- **Where it is in this project:** TODO: who sends the event and who listens
-- **Why it fits this game:** TODO
+## Observer and State
 
-## Object Pooling / Dirty Flag
+**Observer** (`GameEvents`): one script announces something and others react, without knowing about each other. When an alien is destroyed, the score goes up, the formation updates and speeds up, the wave-cleared check runs and an explosion appears. The alien itself does not know about any of them.
 
-- **What each is for, generally:** TODO
-- **Where they are in this project:** TODO: what is pooled; what sets the flag and what clears it
-- **Why they fit this game:** TODO
+**State** (`PlayerStates`, used by `PlayerCannon`): the cannon is Active, Destroyed or Respawning, and each one is its own class. Only Active can shoot or be hit. This avoids a lot of if statements checking what the player is allowed to do.
+
+## Dirty Flag and Object Pooling
+
+**Dirty Flag** (`AlienFormation`, `HUD`): a bool that says "this changed, work it out again".
+- The formation needs its left, right and bottom edges to know when to turn. That means checking every alien, so it only happens after an alien is destroyed, not on every step.
+- The HUD only redraws when something changed. Losing the last life raises the event twice, but the text is still only redrawn once that frame.
+
+**Object Pooling** (`ObjectPool`): I used my own pool instead of Unity's. Player bullets, alien bullets and explosions are made once at the start, then turned on and off. They appear all the time, so this avoids creating and destroying objects during play.
 
 ## Plugin
 
-- **Name and link:** TODO
-- **Managed or native:** TODO
-- **What it adds to this game:** TODO
+`InvadersPlugin.dll` is my own C++ plugin. The code is in `NativePlugin/InvadersPlugin.cpp` and Unity calls it from `InvadersPlugin.cs`. It does two things:
+- **Combo:** kills within 1 second of each other are worth more, up to x5.
+- **Difficulty:** works out how fast the aliens march and shoot, from the wave number and how many are left.
+
+I used a plugin for this because the scoring and difficulty rules are only maths. They stay in one place, separate from the Unity scripts, and could be used in another game.
 
 ## Sources and AI use
 
-TODO: cite every tutorial, asset, plugin, starter script and older project used, and anything AI helped you understand.
+- **INFR 3110 lecture slides:** Singleton (36-42), Factory (43-47), Plugins and DLLs (63-86), Observer (87-102), State (103-109), Dirty Flag (128-138), Object Pooling (139-145).
+- **My Coin Collector project (INFR 3110 labs and course project):** `Singleton.cs` is reused. The object pool, events, state classes and the plugin's combo are adapted from it.
+- **Space Invaders (Taito, 1978):** the original game. The alien shapes are based on its pixel art.
+- **Unity:** URP, 2D Sprite package, `LegacyRuntime` font, and the Pipeline package (editor automation only, not used in the game).
+- **Claude (Anthropic):** wrote the C# and C++ code with my direction, built the scene with an editor script, ran tests and drafted this README.
