@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class OctopusFactory : AlienFactory
 {
-    [SerializeField] private Octopus prefab;
+    public Octopus prefab;
 
     public override Alien CreateAlien(Transform parent, Vector3 localPosition)
     {

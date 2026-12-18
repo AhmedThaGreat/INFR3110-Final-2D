@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class SquidFactory : AlienFactory
 {
-    [SerializeField] private Squid prefab;
+    public Squid prefab;
 
     public override Alien CreateAlien(Transform parent, Vector3 localPosition)
     {

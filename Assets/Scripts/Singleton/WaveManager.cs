@@ -3,7 +3,7 @@ using UnityEngine;
 // SINGLETON #2: keeps the wave number and how hard the wave is.
 public class WaveManager : Singleton<WaveManager>
 {
-    [SerializeField] private float timeBetweenWaves = 2f;
+    public float timeBetweenWaves = 2f;
 
     public int Wave { get; private set; } = 0;
 
