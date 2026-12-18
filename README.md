@@ -83,3 +83,6 @@ No art or sound was downloaded.
 - **Aliens, cannon, shields, bullets and explosions:** built in this project from Unity's [Square 2D primitive](https://docs.unity3d.com/6000.5/Documentation/Manual/2DPrimitiveObjects.html). The alien shapes copy the look of the original pixel art from [Space Invaders](https://en.wikipedia.org/wiki/Space_Invaders) (Taito, 1978).
 - **Text:** Unity's built-in `LegacyRuntime` font.
 - **Packages:** Unity URP and 2D Sprite. The Unity Pipeline package was only used for editor automation, not in the game.
+### AI Disclosure
+AI helped me create the structure for the ReadME, and helped me fix bugs from code I brought in from the GitHub.
+Ai helped me fix any bugs that I had, and provided some good sources to use, before the exam.
