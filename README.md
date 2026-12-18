@@ -84,5 +84,5 @@ No art or sound was downloaded.
 - **Text:** Unity's built-in `LegacyRuntime` font.
 - **Packages:** Unity URP and 2D Sprite. The Unity Pipeline package was only used for editor automation, not in the game.
 ### AI Disclosure
-AI helped me create the structure for the ReadME, and helped me fix bugs from code I brought in from the GitHub.
+AI helped me create the structure for the ReadME and referenced everything(I posted the links I used), and helped me fix bugs from code I brought in from the GitHub.
 Ai helped me fix any bugs that I had, and provided some good sources to use, before the exam.
